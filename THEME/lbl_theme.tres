@@ -1,0 +1,13 @@
+[gd_resource type="Theme" format=3 uid="uid://baeme247hmtij"]
+
+[ext_resource type="FontFile" uid="uid://c5rd13fapukky" path="res://assets/fonts/Supply Center.otf" id="1_1l8vy"]
+
+[resource]
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/colors/font_outline_color = Color(0, 0, 0, 1)
+Label/constants/outline_size = 36
+Label/font_sizes/font_size = 47
+Label/fonts/font = ExtResource("1_1l8vy")
+RichTextLabel/colors/default_color = Color(0.5803922, 0.5137255, 0.21176471, 1)
+RichTextLabel/constants/line_separation = 107
+RichTextLabel/constants/outline_size = 31

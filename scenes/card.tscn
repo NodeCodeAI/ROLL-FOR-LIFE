@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://cse5atu8m60pd"]
+
+[ext_resource type="Texture2D" uid="uid://dxuls6fdvibhj" path="res://assets/cards/Blank Card Pixel 001_4x.png" id="1_d81rb"]
+[ext_resource type="Script" uid="uid://bf2mmgnvm8utf" path="res://scripts/card.gd" id="2_6u4wf"]
+
+[sub_resource type="Animation" id="Animation_6u4wf"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_ktuci"]
+resource_name = "VISIBLE"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(0.21022382, 0.21022382),
+"update": 0,
+"values": [Color(1, 1, 1, 0.18039216), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_kg30u"]
+resource_name = "transparent"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(0.14865096, 0.14865096),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.18039216)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_sy11y"]
+_data = {
+&"RESET": SubResource("Animation_6u4wf"),
+&"VISIBLE": SubResource("Animation_ktuci"),
+&"transparent": SubResource("Animation_kg30u")
+}
+
+[node name="card" type="TextureRect" unique_id=147065769]
+anchors_preset = -1
+anchor_left = 0.083000004
+anchor_top = 0.19800001
+anchor_right = 0.083000004
+anchor_bottom = 0.19800001
+offset_left = -95.616005
+offset_top = -128.30402
+offset_right = 96.383995
+offset_bottom = 127.695984
+texture = ExtResource("1_d81rb")
+stretch_mode = 2
+flip_h = true
+script = ExtResource("2_6u4wf")
+
+[node name="card_anim" type="AnimationPlayer" parent="." unique_id=113647661]
+libraries/ = SubResource("AnimationLibrary_sy11y")
+movie_quit_on_finish = true

@@ -1,0 +1,8 @@
+[gd_resource type="Theme" format=3 uid="uid://biy72qna1dlb4"]
+
+[ext_resource type="FontFile" uid="uid://c5rd13fapukky" path="res://assets/fonts/Supply Center.otf" id="1_blbl6"]
+
+[resource]
+Label/constants/outline_size = 20
+Label/font_sizes/font_size = 38
+Label/fonts/font = ExtResource("1_blbl6")

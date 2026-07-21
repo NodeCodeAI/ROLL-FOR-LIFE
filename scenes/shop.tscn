@@ -1,0 +1,145 @@
+[gd_scene format=3 uid="uid://bx35ppuuc3wa5"]
+
+[ext_resource type="Script" uid="uid://cqoj4yngwykq0" path="res://scripts/shop.gd" id="1_2fc2m"]
+[ext_resource type="Texture2D" uid="uid://uws4xcqwovg8" path="res://assets/karma/head1.png" id="1_xfvoa"]
+[ext_resource type="Texture2D" uid="uid://iebt5wtvj7rg" path="res://assets/background/bg2.png" id="2_ajxib"]
+[ext_resource type="Texture2D" uid="uid://yip4nl2fdpii" path="res://assets/light/circle_a.png" id="3_1l46r"]
+[ext_resource type="Texture2D" uid="uid://dbq85840tsjpa" path="res://assets/karma/hand1.png" id="3_8r1wq"]
+[ext_resource type="Texture2D" uid="uid://dgum054a5tbgm" path="res://assets/light/circle_b.png" id="4_032fp"]
+[ext_resource type="Texture2D" uid="uid://dx8dkjur1oxww" path="res://assets/karma/hand2.png" id="4_ajxib"]
+[ext_resource type="FontFile" uid="uid://c5rd13fapukky" path="res://assets/fonts/Supply Center.otf" id="8_y6sft"]
+
+[sub_resource type="Environment" id="Environment_032fp"]
+background_mode = 3
+background_energy_multiplier = 3.56
+tonemap_mode = 4
+tonemap_exposure = 0.37
+ssao_intensity = 6.05
+glow_enabled = true
+glow_intensity = 8.0
+glow_bloom = 0.05
+
+[sub_resource type="Animation" id="Animation_ajxib"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PointLight2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(5900, 364)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PointLight2D3:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-641, 169)]
+}
+
+[sub_resource type="Animation" id="Animation_y6sft"]
+resource_name = "reveal"
+length = 3.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PointLight2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(5900, 364), Vector2(5569, 364)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PointLight2D3:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-641, 169), Vector2(187, 90)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_m4ofw"]
+_data = {
+&"RESET": SubResource("Animation_ajxib"),
+&"reveal": SubResource("Animation_y6sft")
+}
+
+[node name="shop" type="Node2D" unique_id=1510617008]
+script = ExtResource("1_2fc2m")
+
+[node name="Bg2" type="Sprite2D" parent="." unique_id=1000894498]
+position = Vector2(430, 243)
+texture = ExtResource("2_ajxib")
+
+[node name="Head1" type="Sprite2D" parent="." unique_id=1684382407]
+position = Vector2(670.00006, 191)
+scale = Vector2(0.205, 0.205)
+texture = ExtResource("1_xfvoa")
+
+[node name="Hand1" type="Sprite2D" parent="." unique_id=956054736]
+position = Vector2(619, 348)
+scale = Vector2(0.315, 0.315)
+texture = ExtResource("3_8r1wq")
+
+[node name="Hand2" type="Sprite2D" parent="." unique_id=870939929]
+position = Vector2(629, 451.99997)
+rotation = -0.8883726
+scale = Vector2(0.315, 0.315)
+texture = ExtResource("4_ajxib")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1644020948]
+environment = SubResource("Environment_032fp")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=314626995]
+position = Vector2(2, -2)
+color = Color(0.99999994, 0.64614046, 0.20863149, 1)
+
+[node name="PointLight2D2" type="PointLight2D" parent="." unique_id=1829328070]
+position = Vector2(637, 201)
+color = Color(0.99607843, 0, 0, 1)
+energy = 16.0
+texture = ExtResource("4_032fp")
+texture_scale = 0.05
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1831178365]
+position = Vector2(5900, 364)
+blend_mode = 1
+texture = ExtResource("3_1l46r")
+texture_scale = 24.44
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1054070617]
+libraries/ = SubResource("AnimationLibrary_m4ofw")
+
+[node name="PointLight2D3" type="PointLight2D" parent="." unique_id=244771119]
+position = Vector2(-641, 169)
+scale = Vector2(0.205, 0.205)
+energy = 0.73
+texture = ExtResource("4_032fp")
+texture_scale = 11.33
+
+[node name="Button" type="Button" parent="." unique_id=777188522]
+offset_left = -66.0
+offset_top = -118.0
+offset_right = 475.0
+offset_bottom = -7.0
+theme_override_fonts/font = ExtResource("8_y6sft")
+theme_override_font_sizes/font_size = 82
+text = "CHANGER"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

@@ -1,0 +1,281 @@
+[gd_scene format=3 uid="uid://c5mp85h67n4wi"]
+
+[ext_resource type="Texture2D" uid="uid://l4m272lcm8a1" path="res://assets/table/table1.png" id="1_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://duxx3o8pwgebl" path="res://scenes/dice.tscn" id="1_o5qli"]
+[ext_resource type="Texture2D" uid="uid://iebt5wtvj7rg" path="res://assets/background/bg2.png" id="1_ya4ey"]
+[ext_resource type="PackedScene" uid="uid://7213imnwe4q2" path="res://scenes/ui.tscn" id="3_sugp2"]
+[ext_resource type="Script" uid="uid://21rowj3c57cj" path="res://scripts/point_1.gd" id="4_jyhfs"]
+[ext_resource type="Script" uid="uid://b0x61v5deymyy" path="res://scripts/point_2.gd" id="5_tipki"]
+[ext_resource type="Script" uid="uid://b0yytmnu0um71" path="res://scripts/point_3.gd" id="6_85g3d"]
+[ext_resource type="Script" uid="uid://5gubnw5v0ro3" path="res://scripts/point_4.gd" id="7_choun"]
+[ext_resource type="Script" uid="uid://b7o3bcw0drpjo" path="res://scripts/point_5.gd" id="8_ya4ey"]
+[ext_resource type="Texture2D" uid="uid://yip4nl2fdpii" path="res://assets/light/circle_a.png" id="9_85g3d"]
+[ext_resource type="Texture2D" uid="uid://dx8dkjur1oxww" path="res://assets/karma/hand2.png" id="10_choun"]
+[ext_resource type="Script" uid="uid://n23pibkitcdc" path="res://scripts/player_hand.gd" id="12_a8y0u"]
+[ext_resource type="Texture2D" uid="uid://u0pqb1ak1o7g" path="res://assets/hands/open_hand.png" id="13_jkv2x"]
+[ext_resource type="Texture2D" uid="uid://rvfqds1tcson" path="res://assets/hands/hand.png" id="14_jbj1t"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sgp6g"]
+size = Vector2(28, 675)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o5qli"]
+size = Vector2(1268, 35)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_muem4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("13_jkv2x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_jbj1t")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dp3eg"]
+radius = 134.69385
+
+[sub_resource type="Animation" id="Animation_0ld40"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("player_hand/hand_frame:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(582, 782.00006)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("player_hand/hand_frame:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.89011794]
+}
+
+[sub_resource type="Animation" id="Animation_gqmmt"]
+resource_name = "pick"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("player_hand/hand_frame:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.29, 0.75, 1.04),
+"transitions": PackedFloat32Array(0.63728017, 0.63728017, 0.63728017, 0.63728017),
+"update": 0,
+"values": [Vector2(582, 782.00006), Vector2(913, 348), Vector2(403, 412), Vector2(610, 842)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("player_hand/hand_frame:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.29, 0.75, 1.04),
+"transitions": PackedFloat32Array(0.63728017, 0.63728017, 0.63728017, 0.63728017),
+"update": 0,
+"values": [0.89011794, 0.4712389, -0.2268928, -0.017453292]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("player_hand")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.7),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"open_hand"
+}, {
+"args": [],
+"method": &"close_hand"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_a8y0u"]
+resource_name = "throw"
+length = 1.5
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("player_hand")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.033333335, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"close_hand"
+}, {
+"args": [],
+"method": &"generate_dice"
+}]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("player_hand/hand_frame:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.33333334, 1.1666666),
+"transitions": PackedFloat32Array(0.40612686, 0.05255608, 0.05255608),
+"update": 0,
+"values": [Vector2(582, 896.00006), Vector2(616.00006, 529.0001), Vector2(839.755, 842.53)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("player_hand/hand_frame:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.33333334, 1.1666666),
+"transitions": PackedFloat32Array(0.40612686, 0.05255608, 0.05255608),
+"update": 0,
+"values": [-0.43633232, -0.703367688553715, 0.6806784]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_yc10j"]
+_data = {
+&"RESET": SubResource("Animation_0ld40"),
+&"pick": SubResource("Animation_gqmmt"),
+&"throw": SubResource("Animation_a8y0u")
+}
+
+[node name="Main" type="Node2D" unique_id=2129322133]
+
+[node name="Bg2" type="Sprite2D" parent="." unique_id=444162592]
+position = Vector2(598, 337)
+texture = ExtResource("1_ya4ey")
+
+[node name="Table1" type="Sprite2D" parent="." unique_id=1568685646]
+position = Vector2(756, 324)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("1_0wfyh")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1179539731]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1212305483]
+position = Vector2(353, 321)
+shape = SubResource("RectangleShape2D_sgp6g")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=536708248]
+position = Vector2(1150, 319)
+shape = SubResource("RectangleShape2D_sgp6g")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=1866091247]
+position = Vector2(573, 8.5)
+shape = SubResource("RectangleShape2D_o5qli")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=1667104905]
+position = Vector2(585, 649)
+shape = SubResource("RectangleShape2D_o5qli")
+
+[node name="dices_layer" type="Node2D" parent="." unique_id=2035161325]
+
+[node name="Dice" parent="." unique_id=287830722 instance=ExtResource("1_o5qli")]
+position = Vector2(557, 398)
+
+[node name="Dice4" parent="." unique_id=751068270 instance=ExtResource("1_o5qli")]
+position = Vector2(588, 437)
+
+[node name="Dice2" parent="." unique_id=1836876822 instance=ExtResource("1_o5qli")]
+position = Vector2(616, 383)
+
+[node name="Dice3" parent="." unique_id=625560495 instance=ExtResource("1_o5qli")]
+position = Vector2(569, 355)
+
+[node name="Dice5" parent="." unique_id=2075879873 instance=ExtResource("1_o5qli")]
+position = Vector2(519, 385)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1698530964]
+
+[node name="UI" parent="CanvasLayer" unique_id=275714788 instance=ExtResource("3_sugp2")]
+
+[node name="point1" type="Marker2D" parent="." unique_id=2017954820]
+position = Vector2(511, 309)
+script = ExtResource("4_jyhfs")
+
+[node name="point2" type="Marker2D" parent="." unique_id=868848981]
+position = Vector2(631, 312)
+script = ExtResource("5_tipki")
+
+[node name="point3" type="Marker2D" parent="." unique_id=1830033651]
+position = Vector2(744, 306)
+script = ExtResource("6_85g3d")
+
+[node name="point4" type="Marker2D" parent="." unique_id=1404807614]
+position = Vector2(870, 312)
+script = ExtResource("7_choun")
+
+[node name="point5" type="Marker2D" parent="." unique_id=1395679207]
+position = Vector2(1014, 306)
+script = ExtResource("8_ya4ey")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=2132102798]
+position = Vector2(750, 323)
+energy = 2.59
+blend_mode = 1
+texture = ExtResource("9_85g3d")
+texture_scale = 4.73
+
+[node name="Hand2" type="Sprite2D" parent="." unique_id=2038854747]
+position = Vector2(752, -148)
+scale = Vector2(0.46, 0.46)
+texture = ExtResource("10_choun")
+
+[node name="Hand3" type="Sprite2D" parent="." unique_id=1140695837]
+position = Vector2(743, -152)
+scale = Vector2(0.46, 0.46)
+texture = ExtResource("10_choun")
+flip_h = true
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1530856383]
+color = Color(1, 0.8475663, 0.69592345, 1)
+
+[node name="player_hand" type="Node2D" parent="." unique_id=1282621124]
+unique_name_in_owner = true
+script = ExtResource("12_a8y0u")
+
+[node name="hand_frame" type="AnimatedSprite2D" parent="player_hand" unique_id=369497693]
+position = Vector2(582, 782.00006)
+rotation = 0.89011794
+scale = Vector2(0.245, 0.245)
+sprite_frames = SubResource("SpriteFrames_muem4")
+frame_progress = 0.6256011
+
+[node name="hand_area" type="Area2D" parent="player_hand/hand_frame" unique_id=1601424409 groups=["hand"]]
+position = Vector2(306.12244, -330.61224)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="player_hand/hand_frame/hand_area" unique_id=142688787]
+position = Vector2(65.30612, 12.244898)
+shape = SubResource("CircleShape2D_dp3eg")
+
+[node name="throw_point" type="Marker2D" parent="player_hand/hand_frame" unique_id=1091143756]
+position = Vector2(335.92383, -324.54663)
+rotation = -0.6806784
+scale = Vector2(4.081633, 4.081633)
+
+[node name="hand_mvt" type="AnimationPlayer" parent="player_hand" unique_id=1860789673]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_yc10j")

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b0dkg5ok2tgcj"
+path="res://.godot/imported/5 dice rolling.mp3-63cdad0c206313cb79603318682528db.mp3str"
+
+[deps]
+
+source_file="res://music/5 dice rolling.mp3"
+dest_files=["res://.godot/imported/5 dice rolling.mp3-63cdad0c206313cb79603318682528db.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

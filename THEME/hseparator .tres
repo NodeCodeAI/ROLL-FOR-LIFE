@@ -1,0 +1,13 @@
+[gd_resource type="Theme" format=3 uid="uid://b7ajnksr8vxh0"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xrjbt"]
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 336
+corner_radius_top_right = 325
+corner_radius_bottom_right = 337
+corner_radius_bottom_left = 346
+expand_margin_top = 6.0
+expand_margin_bottom = 3.0
+
+[resource]
+HSeparator/styles/separator = SubResource("StyleBoxFlat_xrjbt")
